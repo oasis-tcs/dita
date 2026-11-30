@@ -2,8 +2,8 @@
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 2.0 Reference//EN" "reference.dtd">
 <reference id="foreign" xml:lang="en-us">
 <title><xmlelement>foreign</xmlelement></title>
-  <shortdesc>Foreign content is non-DITA content, such as MathML, SVG, or Rich Text Format
-    (RTF).</shortdesc>
+  <shortdesc>Foreign content is content from a non-DITA vocabulary, such as MathML, SVG, or Rich
+    Text Format (RTF).</shortdesc>
 <prolog><metadata>
 <keywords>
         <indexterm>specialization
@@ -22,66 +22,35 @@
         inside of the <xmlelement>foreign</xmlelement> specialization. Such alternate content needs
         to be valid wherever the <xmlelement>foreign</xmlelement> specialization is valid. This way,
         if a processor is not able to recognize or render the <xmlelement>foreign</xmlelement>
-        content itself, it can use the alternate content from <xmlelement>desc</xmlelement>. <ph
-          rev="2.0">Alternate content can also be provided using <xmlelement>image</xmlelement> or
-            <xmlelement>object</xmlelement>.</ph></p>
+        content itself, it can use that alternate content. <ph rev="2.0">Alternate content can also
+          be provided using <xmlelement>image</xmlelement> or
+        <xmlelement>object</xmlelement>.</ph></p>
     </section>
     <section id="processing-expectations">
       <title>Processing expectations</title>
-      <p>Processors attempt to display <xmlelement>foreign</xmlelement>
-        content unless otherwise instructed. If a processor cannot render
-        the content, it <term outputclass="RFC-2119">MAY</term> issue a
-        warning.</p>
-      <draft-comment author="Kristen J Eberlein" time="28 December 2021">The following content needs editing.<p>
-          <draft-comment author="robander">TO RESOLVE 13 May 2026: We or the magic robots should do
-            a single editing pass and call it done<p>Also noted … the first rule, about &lt;desc>,
-              the 1.3 language (still present) says to treat like &lt;section>, but with no title. I
-              don't know anymore what that means, and desc is not allowed in section (my first read
-              is "treat desc in foreign like you would treat desc in section" but that can't be
-              right)</p><p>Suggested rework of the following paragraph and list:</p><p>By the nature
-              of the element, content within a <xmlelement>foreign</xmlelement> element is
-              unexpected in a DITA context. For this reason, the enabler of a foreign vocabulary
-              typically needs to extend tools or provide processing support for the new
-              content.</p><ul id="ul_bpr_hkm_hjc">
-              <li>If <xmlelement>foreign</xmlelement> contains more than one element to provide
-                alternative content, each should be processed.</li>
-              <li>When alternative content is provided using <xmlelement>desc</xmlelement>,
-                processors will typlically render each <xmlelement>desc</xmlelement> similar to a
-                  <xmlelement>div</xmlelement> in HTML, but this is not required.</li>
-              <li> If no <xmlelement>desc</xmlelement>, <xmlelement>object</xmlelement>, or
-                  <xmlelement>image</xmlelement> element is found within an instance of the
-                  <xmlelement>foreign</xmlelement> element, a processor can emit a warning about the
-                absence of processable content.</li>
-              <li>The base processing for <xmlelement>object</xmlelement> might emit the content of
-                  <xmlelement>foreign</xmlelement> as a file at the location specified by the
-                  <xmlatt>data</xmlatt> attribute of the <xmlelement>object</xmlelement> element,
-                turning the inline foreign content into a referenced object to be handled by
-                rendering tools.</li>
-              <li>When used to provide alternative content inside of
-                  <xmlelement>foreign</xmlelement>, the <xmlelement>object</xmlelement> element
-                should have a data attribute or a <xmlelement>foreign</xmlelement> sub-element but
-                not both. If both are present, a processor can choose which to ignore.</li>
-            </ul></draft-comment>
-        </p></draft-comment>
-      <p>The enabler of the foreign vocabulary must provide the processing and override the base
-        processing for <xmlelement>foreign</xmlelement>. </p>
+      <p>Processors attempt to display <xmlelement>foreign</xmlelement> content unless otherwise
+        instructed. A processor <term outputclass="RFC-2119">MAY</term> issue a warning if it cannot
+        render the foreign content or if no alternate content is provided.</p>
+      <p>Rendering non-DITA content requires processing support for the non-DITA vocabulary. This
+        support can be built into a processor or provided through an extension.</p>
       <ul id="ul_f2h_3kf_bbb">
-        <li>If <xmlelement>foreign</xmlelement> contains more than one alternative content element,
-          they should all be processed. In the case of <xmlelement>desc</xmlelement> they should be
-          concatenated in a similar way to <xmlelement>section</xmlelement>, but with no title
-          (analogous to <xmlelement>div</xmlelement> in HTML). </li>
-        <li> If no <xmlelement>desc</xmlelement>, <xmlelement>object</xmlelement>, or
-            <xmlelement>image</xmlelement> element is found within an instance of the
-            <xmlelement>foreign</xmlelement> element, the base processing can emit a warning about
-          the absence of processable content.</li>
+        <li>If a processor cannot render the non-DITA content, it should process the alternate
+          content specified by the <xmlelement>desc</xmlelement>, <xmlelement>image</xmlelement>, or
+            <xmlelement>object</xmlelement> element.</li>
+        <li>If the <xmlelement>foreign</xmlelement> content cannot be rendered and the element
+          contains more than one alternative-content element, each alternative-content element
+          should be processed. In the case of <xmlelement>desc</xmlelement>, the content of each
+            <xmlelement>desc</xmlelement> element should be rendered as a separate group. The
+          presentation of each group is implementation dependent.</li>
         <li>The base processing for <xmlelement>object</xmlelement> might emit the content of
             <xmlelement>foreign</xmlelement> as a file at the location specified by the
-            <xmlatt>data</xmlatt> attribute of the <xmlelement>object</xmlelement> element. The
-            <xmlelement>object</xmlelement> element should have a data attribute or a
-            <xmlelement>foreign</xmlelement> sub-element but not both. In the event that an
-            <xmlelement>object</xmlelement> element contains both a data attribute and an
-            <xmlelement>foreign</xmlelement> sub-element the processing system should ignore one of
-          them.</li>
+            <xmlatt>data</xmlatt> attribute of the <xmlelement>object</xmlelement> element, turning
+          the inline foreign content into a referenced object to be handled by rendering tools. In
+          this case the <xmlelement>object</xmlelement> element should have a <xmlatt>data</xmlatt>
+          attribute or a <xmlelement>foreign</xmlelement> sub-element but not both. In the event
+          that an <xmlelement>object</xmlelement> element contains both a <xmlatt>data</xmlatt>
+          attribute and an <xmlelement>foreign</xmlelement> sub-element, only one can be used. In
+          the case that both are specified, which one is used is implementation dependent.</li>
       </ul>
     </section>
     <section id="attributes">
