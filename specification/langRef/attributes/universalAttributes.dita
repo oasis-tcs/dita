@@ -5,18 +5,7 @@
   <shortdesc>The universal attribute group collects a set of common attributes that are available on
     almost every DITA element. The universal attribute group includes all attributes from the ID,
     localization, and metadata attribute groups, plus the <xmlatt>class</xmlatt> and
-      <xmlatt>outputclass</xmlatt> attributes.<draft-comment author="Kristen J Eberlein"
-      time="29 December 2021">
-      <p>This is something wrong with the organizational structure of this topic ... Look at it in
-        outline form, and check that the sections, titles, and content all make logical sense with
-        the topic title of "Universal attribute group".</p>
-      <p>
-        <draft-comment author="robander">TO RESOLVE 13 May 2026: Not sure what to change here.
-          Looking at the topic at dita-lang.org, the only thing that really stands out is the
-          heading "Common attribute groups". Maybe we can delete that title, check the remaining
-          content in that section for accuracy, and be done?</draft-comment>
-      </p>
-    </draft-comment></shortdesc>
+      <xmlatt>outputclass</xmlatt> attributes.</shortdesc>
   <prolog>
     <metadata>
       <keywords>
@@ -35,59 +24,50 @@
         <dlentry id="idatts">
           <dt>ID attributes</dt>
           <dd>
-            <p id="id-attr">This group includes the attributes that enable
-              the naming and referencing of elements:
-                <xmlatt>conaction</xmlatt>, <xmlatt>conkeyref</xmlatt>,
-                <xmlatt>conref</xmlatt>, <xmlatt>conrefend</xmlatt>, and
-                <xmlatt>id</xmlatt>.</p>
+            <p id="id-attr">This group includes the attributes that enable the naming and
+              referencing of elements: <xref href="#./attr-conaction"
+                ><xmlatt>conaction</xmlatt></xref>, <xref href="#./attr-conkeyref"
+                  ><xmlatt>conkeyref</xmlatt></xref>, <xref href="#./attr-conref"
+                  ><xmlatt>conref</xmlatt></xref>, <xref href="#./attr-conrefend"
+                  ><xmlatt>conrefend</xmlatt></xref>, and <xref href="#./attr-id"
+                  ><xmlatt>id</xmlatt></xref>.</p>
           </dd>
         </dlentry>
         <dlentry id="localizationatts">
           <dt>Localization attributes</dt>
           <dd>
-            <p id="localization-attr">This group includes attributes that
-              are related to translation and localization:
-                <xmlatt>dir</xmlatt>, <xmlatt>translate</xmlatt>, and
-                <xmlatt>xml:lang</xmlatt>.</p>
+            <p id="localization-attr">This group includes attributes that are related to translation
+              and localization: <xref href="#./attr-dir"><xmlatt>dir</xmlatt></xref>, <xref
+                href="#./attr-translate"><xmlatt>translate</xmlatt></xref>, and <xref
+                href="#./attr-xmllang"><xmlatt>xml:lang</xmlatt></xref>.</p>
           </dd>
         </dlentry>
         <dlentry id="metadataatts">
           <dt>Metadata attributes</dt>
           <dd>
-            <p id="metadata-attr">This group includes common metadata attributes:
-                <xmlatt>base</xmlatt>, <xmlatt>importance</xmlatt>, <xmlatt>props</xmlatt>,
-                <xmlatt>rev</xmlatt>, and <xmlatt>status</xmlatt>.</p>
+            <p id="metadata-attr">This group includes common metadata attributes: <xref
+                href="#./attr-base"><xmlatt>base</xmlatt></xref>, <xref href="#./attr-importance"
+                  ><xmlatt>importance</xmlatt></xref>, <xref href="#./attr-props"
+                  ><xmlatt>props</xmlatt></xref>, <xref href="#./attr-rev"
+                ><xmlatt>rev</xmlatt></xref>, and <xref href="#./attr-status"
+                  ><xmlatt>status</xmlatt></xref>.</p>
           </dd>
+          <!--Question from Kris, 2021: Why do we provide information about specialization and custom document-type shells here? I think that information could be removed.
+
+Answer from Robert, 2026:  it's because each of the groups above provides a list / summary of attributes in the group. These 5 are in the metadata group because they are picked up with that attribute group in the grammar files (via specialization), and on every element in the base vocabulary. I think it would be inconsistent for this section to group every attribute below *except* for those five. There may be a better way to phrase it, but I think they need to be listed.-->
           <dd>
-            <p id="specializations-of-props">The base DITA vocabulary from
-              OASIS includes several specializations of
-                <xmlatt>props</xmlatt>: <xmlatt>audience</xmlatt>,
-                <xmlatt>deliveryTarget</xmlatt>,
-                <xmlatt>otherprops</xmlatt>, <xmlatt>platform</xmlatt>, and
-                <xmlatt>product</xmlatt>. These attributes are defined as
-              attribute-extension domains. By default, they are integrated
-              into all OASIS-provided document-type shells, but they can be
-              made unavailable by implementing custom document-type
-              shells.</p>
+            <p id="specializations-of-props">The base DITA vocabulary from OASIS includes several
+              specializations of <xmlatt>props</xmlatt>: <xref href="#./attr-audience"
+                  ><xmlatt>audience</xmlatt></xref>, <xref href="#./attr-deliveryTarget"
+                  ><xmlatt>deliveryTarget</xmlatt></xref>, <xref href="#./attr-otherprops"
+                  ><xmlatt>otherprops</xmlatt></xref>, <xref href="#./attr-platform"
+                  ><xmlatt>platform</xmlatt></xref>, and <xref href="#./attr-product"
+                  ><xmlatt>product</xmlatt></xref>. These attributes are defined as
+              attribute-extension domains. By default, they are integrated into all OASIS-provided
+              document-type shells, but they can be made unavailable by implementing custom
+              document-type shells.</p>
           </dd>
-          <dd>
-            <draft-comment author="Kristen J Eberlein" time="29 December 2021">
-              <p>Why do we provide information about specialization and
-                custom document-type shells here? I think that information
-                could be removed.</p>
-              <p>
-                <draft-comment author="robander">TO RESOLVE 13 May 2026: I think because they're all
-                  in all of the base shells distributed by oasis? But I don't care, fine with
-                  removing this<p>On second thought – it's because each of the groups above provides
-                    a list / summary of attributes in the group. These 5 are in the metadata group
-                    because they are picked up with that attribute group in the gramma files (via
-                    specialization), and on every element in the base vocabulary. I think it would
-                    be inconsistent for this section to group every attribute below *except* for
-                    those five. There may be a better way to phrase it, but I think they need to be
-                    listed</p></draft-comment>
-              </p>
-            </draft-comment>
-          </dd>
+          <dd/>
         </dlentry>
       </dl>
     </section>
