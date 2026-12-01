@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 2.0 Concept//EN" "concept.dtd">
-<concept id="concept-1" xml:lang="en-us">
+<concept id="specializing-to-include-non-dita" xml:lang="en-us">
   <title>Specializing to include non-DITA content</title>
   <shortdesc>You can extend DITA to incorporate standard vocabularies for non-textual content, such
     as MathML and SVG, as markup within DITA documents. This is done by specializing the
@@ -33,10 +33,10 @@
         metadata in DITA
         documents.<!--, except where such content acts as an example or display, rather than as the primary content of a topic.--></p>
     </section>
-    <example id="example-svgDomain"  otherprops="examples">
+    <example id="example-svgDomain" otherprops="examples">
       <title>Example: Creating an element domain specialization for SVG</title>
-      <p>The following code sample, which is from the <filepath>svgDomain.ent</filepath> file, shows
-        the domain declaration for the SVG domain.</p>
+      <p>The following code sample, which is from the <filepath>svgDomain.ent</filepath> file in the
+        DITA Technical Content specification, shows the domain declaration for the SVG domain.</p>
       <codeblock>&lt;!-- ============================================================= -->
 &lt;!--                   SVG DOMAIN ENTITIES                         -->
 &lt;!-- ============================================================= -->
@@ -55,12 +55,11 @@
         is declared. This establishes the default namespace prefix to be used for the SVG content
         embedded with this domain. The namespace can be overridden in a document-type shell by
         declaring the parameter entity before the reference to the
-          <filepath>svgDomain.ent</filepath> file. Other foreign domains <ph 
-          >might</ph> need similar entities when required by the new vocabulary.</p>
-      <p>For more information, see the <filepath>svgDomain.mod</filepath>
-        file that is shipped with the <ph rev="2.0">DITA Technical Content
-          edition</ph>. For an example of including the SVG domain in a
-        document-type shell, see <filepath>task.dtd</filepath>.</p>
+          <filepath>svgDomain.ent</filepath> file. Other foreign domains <ph>might</ph> need similar
+        entities when required by the new vocabulary.</p>
+      <p>For more information, see the <filepath>svgDomain.mod</filepath> file that is shipped with
+        the <ph rev="2.0">DITA Technical Content edition</ph>. For an example of including the SVG
+        domain in a document-type shell, see <filepath>task.dtd</filepath> in the same edition.</p>
     </example>
     <!--<example rev="DITA1.3 proposal-13112" id="example-rng"><title>Example of specializing foreign content using RELAX NG</title> The code sample below illustrates how to create a domain declaration for the RELAX NG <xmlelement>grammar</xmlelement> element and integrate it into a document-type shell. Domain modules that include foreign grammars should use the <xmlelement>externalRef</xmlelement> element to refer to the foreign grammar when the grammar specifies a <xmlelement>start</xmlelement> element. When using the <xmlelement>externalRef</xmlelement> element, it is possible to safely include foreign vocabularies that are not in a namespace, because the externally-referenced grammar patterns are not merged with those of the referencing grammar. <p>The following domain specialization specializes <xmlelement>foreign</xmlelement> in order to contain RELAX NG <xmlelement>grammar</xmlelement> elements, for example, to document document types by rendering the grammar markup as diagrams. </p> <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;?xml-model href="urn:pubid:oasis:names:tc:dita:rng:vocabularyModuleDesc.rng"
@@ -151,7 +150,11 @@ Define the Relax NG XML syntax as a DITA foreign vocabulary
     &lt;/optional>
   &lt;/define>
  &lt;/div>
-&lt;/grammar> </codeblock> <p>Because the RELAX NG grammar defines patterns that match any element with any content (patterns named "other" and "any" in the RELAX NG grammar), the domain requires overriding these patterns to exclude the element names that define an attribute with an ID type in order to satisfy <xmlatt>id</xmlatt> attribute declaration consistency requirements that are imposed by the RELAX NG DTD compatibility facility, elements that are referred to explicitly in these patterns with the reference to the "idElements" pattern. This is done through an intermediate file, <filepath>rngGrammarProxy.rng</filepath>, which then references the main grammar document and overrides the two patterns:</p><draft-comment author="Kristen Eberlein" time="8 April 2014" disposition="open"><p>From review #1:</p><p>Eberlein: "We need to edit and upack [the first] sentence, Eliot. It is too dense and difficult to read and parse."</p><p>Kimber: "Need to say a bit more about "proxy" grammars for foreign vocabs anyway. In particular, that the proxy may need to be locally modified in order to reflect all the shell topic or map types into which the foreign vocabulary is integrated. So we need to do a bit more writing around this whole subject."</p></draft-comment> <codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;/grammar> </codeblock> <p>Because the RELAX NG grammar defines patterns that match any element with any content (patterns named "other" and "any" in the RELAX NG grammar), the domain requires overriding these patterns to exclude the element names that define an attribute with an ID type in order to satisfy <xmlatt>id</xmlatt> attribute declaration consistency requirements that are imposed by the RELAX NG DTD compatibility facility, elements that are referred to explicitly in these patterns with the reference to the "idElements" pattern. This is done through an intermediate file, <filepath>rngGrammarProxy.rng</filepath>, which then references the main grammar document and overrides the two patterns:</p>
+
+Draft comment from Kris, 8 April 2014: <p>From review #1:</p><p>Eberlein: "We need to edit and upack [the first] sentence, Eliot. It is too dense and difficult to read and parse."</p><p>Kimber: "Need to say a bit more about "proxy" grammars for foreign vocabs anyway. In particular, that the proxy may need to be locally modified in order to reflect all the shell topic or map types into which the foreign vocabulary is integrated. So we need to do a bit more writing around this whole subject."</p>
+
+<codeblock>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
   ns="http://relaxng.org/ns/structure/1.0"
   xmlns="http://relaxng.org/ns/structure/1.0">
