@@ -2,9 +2,8 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 2.0 Concept//EN" "concept.dtd">
 <concept xml:lang="en-us" id="table-of-contents">
  <title>Creating a table of contents based on map hierarchy</title>
- <shortdesc>Processors can generate a table of contents (TOC) based on the hierarchy of the elements
-  in a DITA map. By default, each <xmlelement>topicref</xmlelement> element in a map represents a
-  node in the TOC. These topic references define a navigation tree.</shortdesc>
+ <shortdesc>Processors can generate a table of contents (TOC) from a DITA map using its navigation
+    hierarchy. These topic references in the hierarchy define a navigation tree.</shortdesc>
  <conbody>
   <p>When a map contains a topic reference to a map (often called a map reference), processors
       integrate the navigation tree of the referenced map with the navigation tree of the
@@ -15,12 +14,11 @@
    for every <xmlelement>topicref</xmlelement> element that references a topic or specifies a
    navigation title, except in the following cases:</p>
   <ul>
-   <li>The <xmlatt>processing-role</xmlatt> attribute that is specified on the
-          <xmlelement>topicref</xmlelement> element or an ancestor element is set to
-          <keyword>resource-only</keyword>.</li>
+   <li>The effective value of the <xmlatt>processing-role</xmlatt> attribute on the
+          <xmlelement>topicref</xmlelement> is <keyword>resource-only</keyword>.</li>
    <li>Conditional processing is used to filter out the node or an ancestor node.</li>
-   <li>There is no information from which a TOC entry can be constructed; there is no referenced
-    resource or navigation title.</li>
+   <li>There is no information from which a TOC entry can be constructed, such as when there is no
+        referenced resource or navigation title.</li>
    <li>The node is a <xmlelement>topicgroup</xmlelement> element, even if it specifies a navigation
     title.</li>
   </ul>
