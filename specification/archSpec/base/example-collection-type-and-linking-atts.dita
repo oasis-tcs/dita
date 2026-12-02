@@ -7,7 +7,7 @@
     links. The <xmlatt>collection-type</xmlatt> and <xmlatt>linking</xmlatt> attributes are then
     added to modify how links are generated.</shortdesc>
  <conbody>
-  <p>The following example illustrates how linkage is defined in a DITA map: </p>
+  <p>The following example illustrates how link relationships are defined in a DITA map: </p>
   <fig>
    <title>Simple linking example</title>
    <codeblock>&lt;topicref href="A.dita" collection-type="sequence"&gt;
@@ -21,28 +21,41 @@
   &lt;/relrow&gt;
 &lt;/reltable&gt;</codeblock>
   </fig>
-  <p>When the output is generated, the topics contain the following linkage. Sequential
-      (next/previous) links between A1 and A2 are present because of the
-        <xmlatt>collection-type</xmlatt> attribute on the parent:</p>
+  <p>When the content is rendered, a processor that renders these relationships as links would
+      generate the following links based on the sample markup. Sequential next and previous links
+      between A1 and A2 are present because of the <xmlatt>collection-type</xmlatt> attribute on the
+      parent:</p>
   <dl>
    <dlentry>
-    <dt>A </dt>
-    <dd>Links to A1, A2 as children</dd>
-    <dd>Links to B as related</dd>
+    <dt>Topic A</dt>
+    <dd>
+          <ul id="ul_yhc_ccq_klc">
+            <li>The topic has generated child links to A1 and A2.</li>
+            <li>The topic has a generated link to the related topic B.</li>
+          </ul>
+        </dd>
    </dlentry>
    <dlentry>
-    <dt>A1 </dt>
-    <dd>Links to A as a parent</dd>
-    <dd>Links to A2 as next in the sequence </dd>
+    <dt>Topic A1</dt>
+    <dd>
+          <ul id="ul_s1s_ccq_klc">
+            <li>The topic has a generated parent link to A.</li>
+            <li>The topic has a generated link to A2 as the next topic in a sequence.</li>
+          </ul>
+        </dd>
    </dlentry>
    <dlentry>
-    <dt>A2 </dt>
-    <dd>Links to A as a parent </dd>
-    <dd>Links to A1 as previous in the sequence </dd>
+    <dt>Toipc A2A2</dt>
+    <dd>
+          <ul id="ul_oyg_dcq_klc">
+            <li>The topic has a generated parent link to A.</li>
+            <li>The topic has a generated link to A1 as the previous topic in a sequence.</li>
+          </ul>
+        </dd>
    </dlentry>
    <dlentry>
-    <dt>B </dt>
-    <dd>Links to A as related </dd>
+    <dt>Topic B</dt>
+    <dd>The topic has a generated link to the related topic B.</dd>
    </dlentry>
   </dl>
   <p>The following example illustrates how setting the <xmlatt>linking</xmlatt> attribute can change
@@ -61,27 +74,44 @@
   &lt;/relrow&gt;
 &lt;/reltable&gt;</codeblock>
   </fig>
-  <p>When the output is generated, the topics contain the following linkage: </p>
+  <p>When the content is rendered, a processor that renders these relationships as links would
+      generate the following links based on the sample markup.</p>
   <dl>
    <dlentry>
-    <dt>A </dt>
-    <dd>Links to A1, A2 as children </dd>
-    <dd>Does not link to B as a child or related topic </dd>
+    <dt>Topic A</dt>
+        <dd>
+          <ul id="ul_ntc_2cq_klc">
+            <li>The topic has generated child links to A1 and A2.</li>
+            <li>The topic does <b>not</b> have a generated link to B. The child link and the
+              relationship-table link are each suppressed due to the <xmlatt>linking</xmlatt>
+              attribute.</li>
+          </ul>
+        </dd>
    </dlentry>
    <dlentry>
-    <dt>A1 </dt>
-    <dd>Links to A as a parent </dd>
-    <dd>Links to A2 as next in the sequence </dd>
-    <dd>Does not link to B as previous in the sequence </dd>
+    <dt>Topic A1</dt>
+    <dd>
+          <ul id="ul_pzq_2cq_klc">
+            <li>The topic has a generated parent link to A.</li>
+            <li>The topic has a generated link to A2 as the next topic in a sequence.</li>
+            <li>The topic does <b>not</b> have a generated link to B as the previous topic. That
+              link is suppressed due to the <xmlatt>linking</xmlatt> attribute on the reference to
+              B.</li>
+          </ul>
+        </dd>
    </dlentry>
    <dlentry>
-    <dt>A2 </dt>
-    <dd>Links to A as a parent </dd>
-    <dd>Links to A1 as previous in the sequence </dd>
+    <dt>Topic A2</dt>
+        <dd>
+          <ul id="ul_yt5_lcq_klc">
+            <li>The topic has a generated parent link to A.</li>
+            <li>The topic has a generated link to A1 as the previous topic in a sequence.</li>
+          </ul>
+        </dd>
    </dlentry>
    <dlentry>
-    <dt>B </dt>
-    <dd>Links to A as a related topic </dd>
+    <dt>Topic B</dt>
+        <dd>The topic has a generated link to the related topic B.</dd>
    </dlentry>
   </dl>
  </conbody>
