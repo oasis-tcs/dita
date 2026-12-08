@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 2.0 Concept//EN" "concept.dtd">
+<concept id="example-custom-title-roles" xml:lang="en-us">
+    <title>Example: Custom title roles</title>
+    <shortdesc>A content architect can define specializations of the
+            <xmlelement>titlealt</xmlelement> element with default title roles. These
+        specializations enable authors to specify custom alternative titles without specifying roles
+        explicitly on the <xmlatt>title-role</xmlatt> attribute.</shortdesc>
+    <conbody>
+        <p>In the following scenario, assume that a processor recognizes the custom roles
+                <keyword>window</keyword> and <keyword>breadcrumb</keyword>.</p>
+        <p>In order to improve the authoring experience, a content architect creates a domain
+            specialization that includes specialized <xmlelement>titlealt</xmlelement> elements
+            called <xmlelement>windowtitle</xmlelement> and
+            <xmlelement>breadcrumbtitle</xmlelement>. These elements specify default
+                <xmlatt>title-role</xmlatt> values of <keyword>window</keyword> and
+                <keyword>breadcrumb</keyword>, respectively. This allows authors to create titles
+            with the new roles without also setting an explicit <xmlatt>title-role</xmlatt>
+            attribute. Content using this domain would look like the
+            following:<codeblock base="ci-xml">&lt;topic id="topic167"&gt;
+  &lt;title&gt;Doing the Thing in the Place where the Stuff Is&lt;/title&gt;
+  &lt;prolog&gt;
+    &lt;windowtitle&gt;Doing Things&lt;/windowtitle&gt;
+    &lt;breadcrumbtitle&gt;Things&lt;/breadcrumbtitle&gt;
+  &lt;/prolog&gt;
+  &lt;!-- ... --&gt;
+&lt;/topic&gt;</codeblock></p>
+        <p>The content architect could also incorporate this domain into their map document type
+            shell, enabling map authors to override the values in topics. For
+            example:<codeblock base="ci-xml">&lt;topicref href="topic167.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;breadcrumbtitle&gt;Thing Doing&lt;/breadcrumbtitle&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</codeblock></p>
+        <p>For the map reference shown above, <q>Thing Doing</q> takes precedence over <q>Things</q>
+            for the <keyword>breadcrumb</keyword> role. The <keyword>window</keyword> title remains
+                <q>Doing Things</q>.</p>
+    </conbody>
+</concept>

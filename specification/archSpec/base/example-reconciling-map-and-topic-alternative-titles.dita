@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 2.0 Concept//EN" "concept.dtd">
+<concept id="example-reconciling-map-and-topic-alternative-titles" xml:lang="en-us">
+    <title>Example: Reconciling map and topic alternative titles</title>
+    <shortdesc>Alternative titles from a topic reference take precedence over alternative titles in the
+        referenced topic for the same role. Other roles specified by the topic are preserved.</shortdesc>
+    <conbody>
+        <p>In this scenario, the topic reference makes use of custom title roles that are recognized
+            by the processor.</p>
+        <p>A <xmlelement>topicref</xmlelement> contains the following titles:</p>
+        <codeblock>&lt;topicref href="topic.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="breadcrumbTitle"&gt;Doin' Stuff&lt;/titlealt&gt;
+    &lt;titlealt title-role="longTitle"&gt;That thing you do when there's stuff that needs doing.&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</codeblock>
+        <p>The referenced topic has the following prolog:</p>
+        <codeblock>&lt;prolog&gt;
+  &lt;titlealt title-role="subtitle"&gt;Doing Stuff&lt;/titlealt&gt;
+  &lt;titlealt title-role="breadcrumbTitle flipbookTitle"&gt;Stuff&lt;/titlealt&gt;
+&lt;/prolog&gt;</codeblock>
+        <p>During processing, the two sets of alternative titles are merged, with the map's elements
+            takig priority. The merged result could be expressed as
+            follows:<codeblock>&lt;titlealt title-role="breadcrumbTitle"&gt;Doin' Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="longTitle"&gt;That thing you do when there's stuff that needs doing.&lt;/titlealt&gt;
+&lt;titlealt title-role="subtitle"&gt;Doing Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="breadcrumbTitle flipbookTitle"&gt;Stuff&lt;/titlealt&gt;</codeblock></p>
+        <p>Note that title role of <keyword>breadcrumbTitle</keyword> is specified in both the map
+            and the topic, and the map's value takes precedence. However, that same alternative
+            title in the topic specifies an additional role of <keyword>flipbookTitle</keyword>,
+            which is not overridden by the map, and remains the effective title for that role.</p>
+        <p>The equivalent merged alternative titles, with duplicates removed, would look as
+            follows:<codeblock>&lt;titlealt title-role="breadcrumbTitle"&gt;Doin' Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="longTitle"&gt;That thing you do when there's stuff that needs doing.&lt;/titlealt&gt;
+&lt;titlealt title-role="subtitle"&gt;Doing Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="flipbookTitle"&gt;Stuff&lt;/titlealt&gt;</codeblock></p>
+    </conbody>
+</concept>

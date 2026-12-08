@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 2.0 Concept//EN" "concept.dtd">
+<concept id="example-navigation-titles-and-precedence" xml:lang="en-us">
+    <title>Example: Navigation titles and precedence</title>
+    <shortdesc>Navigation titles specified in a map take precedence over navigation titles in referenced
+        topics. Linking titles provide a fallback when no navigation title is available.</shortdesc>
+    <conbody>
+        <p>Consider the following series of topic references:</p>
+        <codeblock>&lt;topicref href="topic-one.dita"/&gt;
+&lt;topicref href="topic-two.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="navigation"&gt;Topic Two (Map navigation title)&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;
+&lt;topicref href="topic-three.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="linking"&gt;Topic Three (Map linking title)&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;
+&lt;topicref href="topic-four.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="linking"&gt;Topic Four (Map linking title)&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</codeblock>
+        <p>The four topics are defined as follows:</p>
+        <codeblock base="ci-skip">topic-one.dita:
+&lt;topic id="one"&gt;
+  &lt;title&gt;Topic One&lt;/title&gt;
+&lt;/topic&gt;
+
+topic-two.dita:
+&lt;topic id="two"&gt;
+  &lt;title&gt;Topic Two&lt;/title&gt;
+  &lt;prolog&gt;
+    &lt;titlealt title-role="navigation"&gt;Topic Two (Topic navigation title)&lt;/titlealt&gt;
+  &lt;/prolog&gt;
+&lt;/topic&gt;
+
+topic-three.dita:
+&lt;topic id="three"&gt;
+  &lt;title&gt;Topic Three&lt;/title&gt;
+&lt;/topic&gt;
+
+topic-four.dita:
+&lt;topic id="four"&gt;
+  &lt;title&gt;Topic Four&lt;/title&gt;
+  &lt;prolog&gt;
+    &lt;titlealt title-role="navigation"&gt;Topic Four (Topic navigation title)&lt;/titlealt&gt;
+  &lt;/prolog&gt;
+&lt;/topic&gt;</codeblock>
+        <p>The resulting navigation structure would be as follows:</p>
+        <ol id="ul_z2w_rx5_dgb">
+            <li><b>Topic One</b> - The navigation title is pulled from the title of the topic, since
+                neither the map nor the topic specifies a navigation or linking alternative title.</li>
+            <li><b>Topic Two (Map navigation title)</b> - The navigation title comes from the map,
+                as its navigation title takes precedence over that in the topic.</li>
+            <li><b>Topic Three (Map linking title)</b> - The navigation title comes from the linking
+                alternative title in the map, which serves as the fallback when no navigation
+                alternative title is provided in either the map or the topic.</li>
+            <li><b>Topic Four (Topic navigation title)</b> - The navigation title comes from the
+        topic. Even though the map specifies a <xmlelement>titlealt</xmlelement> with a role of
+          <keyword>linking</keyword>, and normally maps take precedence, a
+          <keyword>linking</keyword> alternative title is only used for navigation when there is no
+          <keyword>navigation</keyword> alternative title available. In this case, the one from the
+        topic is present, and is therefore used. To override the topic's navigation title in this
+        case, the topic reference would have to explicitly provide a <keyword>navigation</keyword>
+        alternative title. The <keyword>linking</keyword> title in the map still applies as the
+        title used for links generated from the resource.</li>
+        </ol>
+    </conbody>
+</concept>
