@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 2.0 Concept//EN" "concept.dtd">
+<concept id="example-key-references-and-alternative-titles" xml:lang="en-us">
+    <title>Example: Key references and alternative titles</title>
+    <shortdesc>Alternative titles specified directly on a key-referencing element take precedence over
+        alternative titles supplied by the key definition for the same role.</shortdesc>
+    <conbody>
+        <p>In the following scenario, a key definition specifies two alternative titles, while the
+            key-referencing element specifies one that uses a matching role:</p>
+        <codeblock>&lt;keydef keys="a"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="linking"&gt;Linking Title from Keydef&lt;/titlealt&gt;
+    &lt;titlealt title-role="navigation"&gt;Navigation Title from Keydef&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/keydef&gt;
+&lt;topicref keyref="a"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="navigation"&gt;Navigation Title&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</codeblock>
+        <p>The merged titles after processing would look something like
+            this:<codeblock>&lt;titlealt title-role="navigation"&gt;Navigation Title&lt;/titlealt&gt;
+&lt;titlealt title-role="linking"&gt;Linking Title from Keydef&lt;/titlealt&gt;
+&lt;titlealt title-role="navigation"&gt;Navigation Title from Keydef&lt;/titlealt&gt;</codeblock></p>
+        <p>Any alternative titles in the key referencing element take priority over those in the key
+            definition. In cases where only a single alternative title of a given role can be used,
+            the first takes precedence, so the <keyword>navigation</keyword> title from the key
+            definition has no effect.</p>
+    </conbody>
+</concept>
